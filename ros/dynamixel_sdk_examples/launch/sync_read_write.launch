@@ -1,0 +1,11 @@
+<launch>
+    <node pkg="dynamixel_sdk_examples" type="sync_read_write_current_node"
+        name="sync_current_control_node" output="screen">
+        <param name="enable_grippers" value="false"/>
+        <param name="device_name" value="/dev/ttyUSB0"/>
+    </node>
+    <!-- <node pkg="dynamixel_sdk_examples" type="leader_gripper_node"
+        name="leader_gripper_node" output="screen">
+        <param name="device_name" value="/dev/ttyUSB0"/>
+    </node> -->
+</launch>

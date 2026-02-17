@@ -1,0 +1,6 @@
+# Request
+---
+# Response
+int16[] currents
+int32[] positions
+int32[] velocities

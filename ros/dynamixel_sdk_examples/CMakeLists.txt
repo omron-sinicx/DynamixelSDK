@@ -24,9 +24,12 @@ find_package(catkin REQUIRED
 ## Generate messages in the 'msg' folder
 add_message_files(
   FILES
+    SyncData.msg
     SetPosition.msg
     SyncSetPosition.msg
     BulkSetItem.msg
+    SyncSetCurrent.msg
+
 )
 
 ## Generate services in the 'srv' folder
@@ -35,6 +38,7 @@ add_service_files(
     GetPosition.srv
     SyncGetPosition.srv
     BulkGetItem.srv
+    SyncGetCurrent.srv
 )
 
 ## Generate added messages and services with any dependencies listed here
@@ -75,15 +79,24 @@ add_executable(bulk_read_write_node src/bulk_read_write_node.cpp)
 add_dependencies(bulk_read_write_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
 target_link_libraries(bulk_read_write_node ${catkin_LIBRARIES})
 
-add_executable(indirect_address_node src/indirect_address_node.cpp)
-add_dependencies(indirect_address_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-target_link_libraries(indirect_address_node ${catkin_LIBRARIES})
+add_executable(leader_gripper_node src/leader_gripper_node.cpp)
+add_dependencies(leader_gripper_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+target_link_libraries(leader_gripper_node ${catkin_LIBRARIES})
+
+add_executable(sync_read_write_current_node src/sync_read_write_current_node.cpp)
+add_dependencies(sync_read_write_current_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+target_link_libraries(sync_read_write_current_node ${catkin_LIBRARIES})
+
+add_executable(gripper_node src/gripper_node.cpp)
+add_dependencies(gripper_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+target_link_libraries(gripper_node ${catkin_LIBRARIES})
+
 
 ################################################################################
 # Install
 ################################################################################
 ## Mark executables for installation
 ## See http://docs.ros.org/melodic/api/catkin/html/howto/format1/building_executables.html
-install(TARGETS read_write_node sync_read_write_node bulk_read_write_node indirect_address_node
+install(TARGETS read_write_node sync_read_write_node bulk_read_write_node leader_gripper_node sync_read_write_current_node gripper_node
   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
